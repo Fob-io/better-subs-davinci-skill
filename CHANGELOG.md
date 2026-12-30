@@ -2,6 +2,11 @@
 
 Le versioni seguono `metadata.version` in `SKILL.md`. Più recente in alto.
 
+## 1.3.0 (2026-12-30)
+- Il testo segue chi parla: si correggono solo gli errori di ascolto, non la grammatica. Prima la skill chiedeva di correggere anche quella.
+- Parole dubbie: controllo sullo script e riascolto rallentato prima di mettere un marker.
+- I versi citati a voce si scrivono tra virgolette. Restano senza sub solo le parti cantate.
+
 ## 1.2.0 (2026-10-30)
 Sottotitoli sincronizzati con la voce. Prove con Resolve vero su due timeline, e sul modello di inserimento con un Resolve simulato.
 

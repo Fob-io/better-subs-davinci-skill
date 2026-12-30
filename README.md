@@ -1,7 +1,7 @@
 # Better Subs Davinci
 
 Skill in formato Agent Skills (Claude Code, app Claude e altri agenti) che genera, corregge e inserisce in DaVinci Resolve i sottotitoli.
-Versione 1.2.0. Le istruzioni e i sottotitoli sono in italiano.
+Versione 1.3.0. Le istruzioni e i sottotitoli sono in italiano.
 
 ## Cosa fa
 - Impara da i tuoi contenuti e script con un glossario: parole chiave, grafia di nomi e marchi, errori tipici della trascrizione. Lo legge a ogni lavoro e, quando trova una forma nuova, ti propone di aggiungerla.

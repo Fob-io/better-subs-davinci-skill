@@ -1,11 +1,11 @@
 ---
 name: "better-subs-davinci"
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 description: "Better Subs Davinci: sottotitoli per reel verticali in DaVinci Resolve (trascrizione, correzione su script, suddivisione, SRT, marker). Usala per \"fai i subs\" o \"rigenera i subs in questo punto\"."
 ---
 
-# Better Subs Davinci — v1.2.0
+# Better Subs Davinci — v1.3.0
 Sottotitoli in DaVinci Resolve per reel verticali.
 
 Lavora sulla timeline aperta in Resolve tramite gli strumenti `run_script` / `run_script_unsafe` (se l'agente li tiene da attivare o differiti, caricali prima con il suo meccanismo; i nomi possono cambiare a seconda del server MCP di Resolve collegato, in tal caso usa gli equivalenti). Ogni chiamata è stateless: rileggi sempre lo stato dalla timeline. Rispondi in italiano.
@@ -41,7 +41,7 @@ Poi, in base alla risposta:
 - **Google Docs / Drive**: lo strumento di ricerca file del connettore (es. `search_files` con `title contains '<nome>'`), poi quello di lettura (es. `read_file_content`). Se i risultati sono più d'uno o nessuno, mostra i candidati e chiedi quale; non scegliere a caso.
 - **Notion**: cerca la pagina per titolo con lo strumento di ricerca Notion (es. `notion-search`) oppure apri il link dato. Se l'utente ha detto solo "su Notion", o un link dà 404, cerca il nome del progetto o della timeline (con e senza " V1") e leggi anche i contenuti del database, poi **proponi il candidato e chiedi conferma**. Se ci sono più corrispondenze o nessuna, mostra i candidati e chiedi. Leggi anche Note/proprietà della pagina (CTA, parole chiave, avvertenze).
 - **Controlla sempre che lo script sia quello giusto**: durata e contenuti devono essere compatibili con la timeline. Se non lo sono, dillo e chiedi.
-- **Nessuno script**: **insisti sul fatto che senza script il controllo è solo sommario.** Senza un testo di riferimento non puoi sapere come sono scritti nomi, marchi, titoli e parole chiave, né se la trascrizione automatica ha saltato o storpiato dei pezzi: puoi correggere solo gli errori evidenti (grammatica, parole senza senso). Prima di procedere dillo chiaramente e invita l'utente a darti lo script (anche solo incollato in chat). Se conferma di voler andare avanti senza, **la trascrizione esterna (sezione 3A) è un passaggio obbligatorio**: il motore interno di Resolve non permette di scegliere il modello e da solo, senza script a correggerlo, non è affidabile. Marca Fucsia ogni dubbio su nomi e termini.
+- **Nessuno script**: **insisti sul fatto che senza script il controllo è solo sommario.** Senza un testo di riferimento non puoi sapere come sono scritti nomi, marchi, titoli e parole chiave, né se la trascrizione automatica ha saltato o storpiato dei pezzi: puoi correggere solo gli errori di ascolto evidenti (parole senza senso). Prima di procedere dillo chiaramente e invita l'utente a darti lo script (anche solo incollato in chat). Se conferma di voler andare avanti senza, **la trascrizione esterna (sezione 3A) è un passaggio obbligatorio**: il motore interno di Resolve non permette di scegliere il modello e da solo, senza script a correggerlo, non è affidabile. Marca Fucsia ogni dubbio su nomi e termini.
 - Se il connettore richiesto (Drive o Notion) non è disponibile o la ricerca fallisce, dillo e chiedi di allegare o incollare il testo. Non proseguire senza script a meno che l'utente scelga l'opzione 4.
 
 ## 3A. Trascrizione esterna (obbligatoria se non c'è uno script)
@@ -79,12 +79,15 @@ Resolve non permette di scegliere il modello di trascrizione. **Il percorso pred
 8. Chiamate > 60 s vanno in timeout ma il lavoro prosegue. Se Resolve non risponde (pagina `None`), c'è un dialogo aperto: chiedi all'utente di chiuderlo.
 
 ## 4. Correzione del testo
-- Segui l'audio, non la lettera dello script: riformulazioni, aggiunte e inversioni vanno bene se il senso regge. Correggi errori di trascrizione veri e grammatica.
+- Segui l'audio, non la lettera dello script: riformulazioni, aggiunte e inversioni vanno bene se il senso regge. Correggi solo ciò che il motore ha **sentito male**: nomi, titoli, parole senza senso, paroline mangiate.
+- **Non correggere la grammatica di chi parla.** Se il motore ha sentito bene, verbi e accordi restano come sono stati detti, anche se zoppicano o se lo script dice altro.
+- Parola dubbia: guarda la stessa frase nello script, poi riascolta il pezzo rallentato (`atempo=0.75`). Non inventare una terza versione.
 - Nomi, marchi, titoli, parole chiave: grafia dello script / del glossario.
-- Se dubbio forte: ipotesi più probabile + marker Fucsia.
+- Se il dubbio resta dopo questi controlli: ipotesi più probabile + marker Fucsia.
 - Intercalari tipo "e" sospesi possono essere tolti (segnalalo nel marker).
 - Testi citati da slide o messaggi: tra virgolette.
-- **Canzoni**: mai trascrivere o scrivere testi cantati (nemmeno citati). Lascia il tratto vuoto e metti un marker Giallo "Testo canzone" lungo quanto il verso. Titoli di canzoni sì.
+- **Versi citati a voce** da chi parla: scrivili come li dice, tra virgolette “ ”, con la grafia dello script. Mai un vuoto o solo il titolo.
+- **Canzoni**: mai trascrivere le parti **cantate**. Lascia il tratto vuoto e metti un marker Giallo "Testo canzone" lungo quanto il verso. Titoli di canzoni sì.
 
 ## 5. Suddivisione (1080×1920)
 - Una unità di senso per riga, max `MAXC` caratteri. Fino a `MAXC` + 4 solo per nomi, titoli e frasi CTA da non spezzare, o se altrimenti una riga scenderebbe sotto gli 8 frame: elenca queste righe nel riepilogo.
@@ -300,3 +303,4 @@ Aggiorna `metadata.version` nel blocco iniziale, il titolo e una riga qui a ogni
 - **1.1** — indipendente dall'agente: i nomi degli strumenti sono esempi, niente `ToolSearch`.
 - **1.1.5** — dopo la revisione: backup e ripristino della traccia, `EXT_WORDS` per la trascrizione esterna, controlli su `RANGE`, domande in un solo messaggio.
 - **1.2.0** — `stable-ts` per testo e tempi; controllo voce che segnala gli scarti; blocchi `RANGES`; `SOSTITUISCI` e controllo della timeline dichiarata; glossario come prima azione e dichiarato nel riepilogo; ripiego Notion con conferma; export voce e venv standard.
+- **1.3.0** — i sub scrivono ciò che viene detto: niente correzioni di grammatica, solo errori di ascolto; versi citati a voce scritti tra virgolette, vuote solo le parti cantate.
